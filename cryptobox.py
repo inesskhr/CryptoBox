@@ -1,4 +1,5 @@
-"""CryptoBox - TP1 et TP2."""
+"""CryptoBox - TP1, TP2 et TP3."""
+from menu_tp3 import menu_rsa, menu_sha
 from vigenere import (vigenere_chiffrer, vigenere_dechiffrer,
                       casser_vigenere, casser_longueur_inconnue)
 
@@ -111,14 +112,22 @@ def main():
         print("9. Vigenère : déchiffrer")
         print("10. Vigenère : casser (longueur connue)")
         print("11. Vigenère : casser (longueur inconnue)")
+        print("12. RSA jouet")
+        print("13. Empreintes SHA-256")
         print("0. Quitter")
         choix = input("Votre choix : ").strip()
         if choix == "0":
             break
-        if choix not in tuple(str(i) for i in range(1, 12)):
+        if choix not in tuple(str(i) for i in range(1, 14)):
             print("Choix invalide.")
             continue
         try:
+            if choix == "12":
+                menu_rsa()
+                continue
+            if choix == "13":
+                menu_sha()
+                continue
             if choix in ("8", "9", "10", "11"):
                 mode = input("Lire un fichier texte ? (o/n) : ").strip().lower()
                 if mode == "o":

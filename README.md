@@ -1,4 +1,4 @@
-# CryptoBox – TP1 et TP2
+# CryptoBox – TP1, TP2 et TP3
 
 Binôme 46
 
@@ -138,3 +138,93 @@ OK
 - `test_vigenere.py` : tests automatiques du TP2.
 
 Le fichier `cryptobox.py` a été complété par les nouvelles options du menu. `challenge.py` et `test_cryptobox.py` du TP1 sont conservés.
+
+---
+
+## TP3 : RSA jouet et empreintes SHA-256
+
+### Lancement
+
+Python 3 suffit, aucune installation de paquet supplémentaire. Depuis le dossier du projet :
+
+```bash
+python cryptobox.py
+```
+
+Les options 1 à 11 des TP précédents sont conservées. L'option 12 ouvre le sous-menu RSA (fabrication de clés, nombres, mots et casse RSA). L'option 13 ouvre le sous-menu SHA-256 (texte, fichier, comparaison et bonus). L'option 0 revient au menu principal ou quitte le programme.
+
+### Partie A : RSA jouet
+
+Le module `rsa_jouet.py` commence par vérifier que p et q sont premiers et distincts, puis calcule n = p × q et phi = (p − 1) × (q − 1). On choisit un entier e tel que 1 < e < phi. Pour vérifier e, on teste tous les diviseurs de 2 à e : aucun ne doit diviser à la fois e et phi.
+
+La fonction `trouver_d` essaie les entiers à partir de 1 jusqu'à obtenir (e × d) modulo phi = 1. La clé publique est (n, e), la clé privée est (n, d).
+
+La fonction `puissance_mod` initialise r à 1, puis répète exactement e fois l'opération r = (r × m) modulo n. Le déchiffrement fait la même opération avec d à la place de e. Aucune bibliothèque RSA ni fonction de puissance modulaire prédéfinie n'est utilisée.
+
+Pour un mot, chaque lettre est convertie en entier avec A = 0, B = 1, ..., Z = 25, puis chiffrée séparément. Le module n doit dépasser 25. Les mots doivent être composés de lettres A-Z (les minuscules sont converties). Les nombres doivent appartenir à l'intervalle de 0 à n − 1.
+
+Pour la casse RSA, on essaie les diviseurs successifs de n à partir de 2. Dès qu'on trouve p, on calcule q = n // p, puis phi et d avec les fonctions précédentes. La recherche s'arrête au-delà de la racine carrée de n, car un facteur non trivial doit être inférieur ou égal à cette valeur.
+
+Ce RSA est uniquement pédagogique : les petits nombres et le chiffrement lettre par lettre ne conviennent pas à la protection de vraies données.
+
+### Exemples RSA
+
+| Calcul | Résultat attendu et obtenu |
+| --- | --- |
+| p = 5, q = 11, e = 3 | n = 55, phi = 40, d = 27 |
+| Chiffrer 9 (n = 55, e = 3) | 14 |
+| Déchiffrer 14 (n = 55, d = 27) | 9 |
+| Chiffrer BSD (n = 55, e = 3) | 1 2 27 |
+| p = 61, q = 53, e = 17 | n = 3233, phi = 3120, d = 2753 |
+| Chiffrer 65 (n = 3233, e = 17) | 2790 |
+
+### Partie B : empreintes SHA-256
+
+Le module `empreintes.py` emploie la bibliothèque standard `hashlib`, comme demandé dans le sujet.
+
+- Texte : encodage UTF-8 puis calcul SHA-256. On garde exactement les espaces, accents et majuscules/minuscules du texte.
+- Fichier : ouverture en mode binaire et lecture par blocs de 65 536 octets. Chaque bloc est transmis à l'objet de calcul de l'empreinte. Cela évite de charger tout le fichier en mémoire.
+- Comparaison : on compare les deux empreintes hexadécimales. Une différence indique un contenu différent ; une égalité indique des contenus identiques en pratique. Le nom du fichier n'intervient pas.
+- Bonus pédagogique : on parcourt toutes les combinaisons de quatre lettres A-Z dans l'ordre alphabétique (26^4 = 456 976 possibilités) avec `itertools.product`. Chaque mot est haché et comparé à l'empreinte donnée ; on s'arrête dès qu'il correspond. Aucun nouvel outil externe n'est nécessaire.
+
+Les empreintes des trois textes du professeur sont testées automatiquement :
+
+| Texte | SHA-256 |
+| --- | --- |
+| abc | ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad |
+| texte vide | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 |
+| BSD | 49d9777da612e1f4e9269fa9f93ea324a66f9dcc7722ad812de124ef3f266d93 |
+
+### Challenges du binôme 46
+
+```bash
+python challenge_tp3.py
+```
+
+Le script utilise les modules génériques. Le premier challenge déchiffre les huit nombres avec la clé privée fournie. Le deuxième factorise n = 4867, retrouve la clé privée et déchiffre le second message. Le bonus recherche le mot de quatre lettres correspondant à l'empreinte fournie. Les réponses ne sont pas codées en dur dans les algorithmes.
+
+### Tests
+
+```bash
+python -m unittest -v
+```
+
+Les tests du TP3 couvrent les exemples imposés, les clés invalides, le chiffrement et le déchiffrement des mots, les empreintes de fichiers vides ou non, la comparaison de fichiers, la recherche exhaustive et les challenges. Les 18 tests précédents sont conservés.
+
+Extrait réel de l'exécution :
+
+```text
+Ran 30 tests
+
+OK
+```
+
+### Fichiers du TP3
+
+- `rsa_jouet.py` : calculs RSA et factorisation.
+- `empreintes.py` : SHA-256 et recherche du bonus.
+- `menu_tp3.py` : interface des nouvelles fonctionnalités.
+- `challenge_tp3.py` : résolution des trois challenges.
+- `test_tp3.py` : tests du TP3.
+
+Les fichiers `cryptobox.py` et `README.md` sont actualisés. Tous les autres fichiers des TP1 et TP2 sont conservés.
