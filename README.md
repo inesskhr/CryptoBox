@@ -1,10 +1,10 @@
-# CryptoBox – TP1, TP2 et TP3
+# CryptoBox – TP1, TP2, TP3 et TP4
 
 Binôme 46
 
 ## Objectif
 
-CryptoBox est un outil en Python permettant de chiffrer et de déchiffrer un message avec trois méthodes : César, substitution et transposition par colonnes. Le programme ne nécessite aucune bibliothèque externe.
+CryptoBox est un outil en Python permettant de chiffrer et de déchiffrer un message avec trois méthodes : César, substitution et transposition par colonnes. Les TP1 à TP3 utilisent uniquement la bibliothèque standard de Python. Le TP4 nécessite OpenCV pour traiter les images.
 
 ## Utilisation
 
@@ -228,3 +228,98 @@ OK
 - `test_tp3.py` : tests du TP3.
 
 Les fichiers `cryptobox.py` et `README.md` sont actualisés. Tous les autres fichiers des TP1 et TP2 sont conservés.
+
+---
+
+## TP4 — L'interro a fuité : enquête du groupe 46
+
+### Objectif
+
+Comparer la trace partielle relevée sur la clé USB à chaque empreinte du carnet collectif. Si une seule empreinte dépasse strictement le seuil de 0,60, on utilise sa clé pour déchiffrer le message Vigenère. Si aucun suspect ne dépasse le seuil, on ne répond INCONNU qu'une fois le carnet de toute la promotion vérifié avec les images originales.
+
+### Installer et lancer
+
+Avec Python 3, depuis la racine du dépôt :
+
+```bash
+python -m pip install -r exigences_tp4.txt
+python cryptobox.py
+```
+
+L'option 14 lance le module d'enquête. On peut aussi exécuter directement :
+
+```bash
+python enquete.py --readme
+```
+
+Ce programme lit la trace `trace_team46.png`, les empreintes nommées `teamNUMERO_CLE.png` (ou .jpg/.jpeg) et produit `scores_enquete.csv`. L'option --readme actualise automatiquement la section des scores ci-dessous sans modifier les sections des TP1 à TP3.
+
+### Algorithme de comparaison
+
+Le module applique le programme du sujet : lecture en niveaux de gris par cv2.imread, réduction des deux images à 50 %, rotations de -60° à +60° par pas de 3°, puis extraction de la région centrale de la trace tournée. Chaque région est comparée à l'empreinte complète par la méthode de corrélation normalisée TM_CCOEFF_NORMED. Le meilleur score des 41 orientations est conservé pour chaque suspect ; la position et l'angle correspondants sont mémorisés. Les résultats sont triés du score le plus élevé au plus faible. La règle est score > 0,60, pas score >= 0,60.
+
+### Données disponibles et limites
+
+Le carnet initial de l'équipe 46 contient FUSAIN (46), ROMARIN (17), CERISIER (23), PECHER (22), CITRON (1). Les six PNG fournis sont des recadrages directs de captures d'écran du sujet, sans modification volontaire de leur texture ou de leur taille. La trace mesure 343 × 344 pixels après recadrage et les fiches complètes environ 264 × 336 pixels. Les différences de zoom de la page peuvent donc empêcher la comparaison à la bonne échelle. Le tableau ci-dessous est une mesure réelle sur ces fichiers, mais il ne constitue pas une identification définitive.
+
+Pour finaliser, demander la fiche originale correspondant à la clé CYPRES et récupérer les autres empreintes du fichier de police lorsqu'il sera disponible. Il faut aussi récupérer l'image originale de la trace. Les images de la promotion sont des données du jeu ; ne pas ajouter de véritables empreintes biométriques.
+
+Si les fichiers originaux sont dans un dossier nommé police, les nommer teamNUMERO_CLE.png, et exécuter :
+
+```bash
+python enquete.py --trace trace_originale.png --suspects police --originaux --complet --readme
+```
+
+N'utiliser --complet que si le dossier contient réellement toute la promotion et --originaux que si les images sont les fichiers du professeur à leur échelle d'origine. Une seule empreinte valide au-dessus du seuil suffit à obtenir un candidat si les images sont originales. Si plusieurs candidats dépassent le seuil, des vérifications supplémentaires sont nécessaires. Le programme ne confond pas un dossier incomplet avec le cas INCONNU. Si des fichiers sont illisibles, il les signale plutôt que de les traiter comme des scores faibles.
+
+### Déchiffrement et indice indépendant
+
+Le message de l'équipe 46 est :
+
+```text
+RCGJSFPC CV PW EMCEEAV, ADDQW NC KIEA USYVX.
+DG ADUI WUR VFCSXC.
+```
+
+On réutilise vigenere_dechiffrer du TP2, qui ne fait avancer la clé que sur les lettres. Pour la vérification exploratoire, le suffixe annoncé LE CODE EST et les neuf lettres chiffrées DGADUIWUR donnent les décalages SCYPRESCY. Replacés à leur position dans le message, ils suggèrent la clé périodique CYPRES de longueur 6. Le module du TP2 restitue alors :
+
+> PERSONNE NE LE CONNAIT, COMME LE VRAI SUJET. LE CODE EST GOYAVE.
+
+La fonction cles_par_suffixe calcule cet indice automatiquement, sans clé présaisie : elle teste les périodes de 1 à 9, en vérifiant la cohérence des décalages. La période minimale compatible est 6 (CYPRES) ; la période 9 (CYPRESCYS) est aussi compatible avec le seul suffixe mais donne un message illisible. Le rechiffrement redonne exactement le message du sujet. GOYAVE est donc un code candidat cohérent, mais il ne sera retenu comme réponse finale que si la comparaison d'images confirme cette clé. Si aucun suspect ne dépasse le seuil dans le carnet complet, la réponse sera INCONNU malgré cet indice.
+
+### Explication du piège
+
+Un faux jumeau peut présenter des crêtes de forme voisine mais reste sous le seuil. Un faux doigt ne correspond à aucun suspect de la promotion. Dans le carnet partiel, aucun score ne dépasse 0,60 ; on ne peut donc pas encore déterminer lequel des deux pièges a été rencontré. La différence d'échelle possible des captures rend d'autant plus nécessaire le contrôle sur les originaux. Le programme indique le deuxième meilleur score et le verdict quand les données permettent de conclure.
+
+### Bonus : annotation de la zone
+
+Quand une empreinte originale dépasse seule le seuil et que sa clé donne une phrase se terminant par LE CODE EST, le programme génère coupable_annote.png. Le rectangle rouge montre la zone de corrélation maximale dans l'empreinte complète, et l'angle de rotation est indiqué. Avec --readme, cette image est référencée directement dans le README. Il s'agit de la zone centrale effectivement comparée, pas d'une localisation inventée. Au moment de la première exécution sur le carnet initial, aucune empreinte du coupable n’était disponible et aucune annotation ne pouvait être produite. Le dernier état figure dans le tableau actualisé ci-dessous.
+
+### Vérification automatique
+
+```bash
+python -m unittest -v
+```
+
+Les tests TP1 à TP3 sont conservés. Les nouveaux tests vérifient la corrélation sur des images artificielles, la position retrouvée, un autre motif, le seuil strict, les cas incomplets, le chargement de fichiers, l'annotation, la mise à jour du README et le déchiffrement Vigenère. La comparaison réelle sur les cinq PNG du carnet a également été exécutée. Un test indépendant reproduit mot pour mot la boucle de référence donnée par le professeur et vérifie que le score de chaque image fournie est identique à celui calculé par notre module, à 7 décimales. Le test du suffixe vérifie également la reconstitution de CYPRES sans clé fournie. En tout, 42 tests automatisés passent, dont deux tests de bout en bout sur des images artificielles (coupable simulé avec annotation et faux doigt simulé). Voir verification_tp4.txt pour la sortie enregistrée.
+
+### Tableau des résultats de la dernière exécution
+
+<!-- ENQUETE_RESULTATS_DEBUT -->
+
+Seuil du sujet : score strictement supérieur à **0.60**.
+Images annoncées originales et à l'échelle : non (captures recadrées ou qualité non confirmée).
+Carnet annoncé complet : non.
+
+| Team | Clé | Score | Angle | Dépasse 0,60 ? |
+| --- | --- | ---: | ---: | --- |
+| 46 | FUSAIN | 0.086187 | -21° | Non |
+| 23 | CERISIER | 0.081012 | -54° | Non |
+| 1 | CITRON | 0.081010 | -21° | Non |
+| 17 | ROMARIN | 0.079074 | -21° | Non |
+| 22 | PECHER | 0.072481 | -24° | Non |
+
+**Statut : PROVISOIRE.**
+Impossible de trancher entre vrai coupable, faux jumeau et faux doigt. Ne pas envoyer INCONNU sur la seule base du carnet partiel.
+
+<!-- ENQUETE_RESULTATS_FIN -->

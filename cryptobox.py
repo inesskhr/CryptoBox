@@ -1,4 +1,4 @@
-"""CryptoBox - TP1, TP2 et TP3."""
+"""CryptoBox - TP1, TP2, TP3 et TP4."""
 from menu_tp3 import menu_rsa, menu_sha
 from vigenere import (vigenere_chiffrer, vigenere_dechiffrer,
                       casser_vigenere, casser_longueur_inconnue)
@@ -114,14 +114,22 @@ def main():
         print("11. Vigenère : casser (longueur inconnue)")
         print("12. RSA jouet")
         print("13. Empreintes SHA-256")
+        print("14. Enquête : comparaison des empreintes")
         print("0. Quitter")
         choix = input("Votre choix : ").strip()
         if choix == "0":
             break
-        if choix not in tuple(str(i) for i in range(1, 14)):
+        if choix not in tuple(str(i) for i in range(1, 15)):
             print("Choix invalide.")
             continue
         try:
+            if choix == "14":
+                try:
+                    from enquete import main as enquete_main
+                    enquete_main([])
+                except ModuleNotFoundError:
+                    print("Installer OpenCV : python -m pip install -r exigences_tp4.txt")
+                continue
             if choix == "12":
                 menu_rsa()
                 continue

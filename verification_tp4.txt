@@ -1,0 +1,65 @@
+test_cas_limites (test_cryptobox.TestCryptoBox.test_cas_limites) ... ok
+test_cesar (test_cryptobox.TestCryptoBox.test_cesar) ... ok
+test_challenge (test_cryptobox.TestCryptoBox.test_challenge) ... ok
+test_entrees_invalides (test_cryptobox.TestCryptoBox.test_entrees_invalides) ... ok
+test_force_brute (test_cryptobox.TestCryptoBox.test_force_brute) ... ok
+test_mot_cle_repetitions (test_cryptobox.TestCryptoBox.test_mot_cle_repetitions) ... ok
+test_remplissage (test_cryptobox.TestCryptoBox.test_remplissage) ... ok
+test_substitution (test_cryptobox.TestCryptoBox.test_substitution) ... ok
+test_transposition (test_cryptobox.TestCryptoBox.test_transposition) ... ok
+test_autre_image (test_enquete.TestEnquete.test_autre_image) ... ok
+test_chargement_annotation (test_enquete.TestEnquete.test_chargement_annotation) ... ok
+test_comparaison_avec_reference_professeur (test_enquete.TestEnquete.test_comparaison_avec_reference_professeur) ... ok
+test_images_invalides (test_enquete.TestEnquete.test_images_invalides) ... ok
+test_procedure_complete_simulee (test_enquete.TestEnquete.test_procedure_complete_simulee) ... ok
+test_procedure_faux_doigt_simulee (test_enquete.TestEnquete.test_procedure_faux_doigt_simulee) ... ok
+test_readme (test_enquete.TestEnquete.test_readme) ... ok
+test_score_exact (test_enquete.TestEnquete.test_score_exact) ... ok
+test_seuil_strict (test_enquete.TestEnquete.test_seuil_strict) ... ok
+test_suffixe_independant (test_enquete.TestEnquete.test_suffixe_independant) ... ok
+test_trace_nom_personnalise (test_enquete.TestEnquete.test_trace_nom_personnalise) ... ok
+test_vigenere (test_enquete.TestEnquete.test_vigenere) ... ok
+test_casse (test_tp3.TestTP3.test_casse) ... ok
+test_challenges (test_tp3.TestTP3.test_challenges) ... ok
+test_cles_invalides (test_tp3.TestTP3.test_cles_invalides) ... ok
+test_grandes_cles (test_tp3.TestTP3.test_grandes_cles) ... ok
+test_hash_exemples (test_tp3.TestTP3.test_hash_exemples) ... ok
+test_hash_fichiers (test_tp3.TestTP3.test_hash_fichiers) ... ok
+test_mots (test_tp3.TestTP3.test_mots) ... ok
+test_mots_invalides (test_tp3.TestTP3.test_mots_invalides) ... ok
+test_nombres (test_tp3.TestTP3.test_nombres) ... ok
+test_petites_cles (test_tp3.TestTP3.test_petites_cles) ... ok
+test_puissance (test_tp3.TestTP3.test_puissance) ... ok
+test_recherche (test_tp3.TestTP3.test_recherche) ... ok
+test_accents (test_vigenere.TestVigenere.test_accents) ... ok
+test_aller_retour (test_vigenere.TestVigenere.test_aller_retour) ... ok
+test_bonus (test_vigenere.TestVigenere.test_bonus) ... ok
+test_casseur (test_vigenere.TestVigenere.test_casseur) ... ok
+test_colonnes (test_vigenere.TestVigenere.test_colonnes) ... ok
+test_entrees_invalides (test_vigenere.TestVigenere.test_entrees_invalides) ... ok
+test_exemple_1 (test_vigenere.TestVigenere.test_exemple_1) ... ok
+test_exemple_2 (test_vigenere.TestVigenere.test_exemple_2) ... ok
+test_ponctuation (test_vigenere.TestVigenere.test_ponctuation) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 1.395s
+
+OK
+Seuil du sujet : score strictement supérieur à **0.60**.
+Images annoncées originales et à l'échelle : non (captures recadrées ou qualité non confirmée).
+Carnet annoncé complet : non.
+
+| Team | Clé | Score | Angle | Dépasse 0,60 ? |
+| --- | --- | ---: | ---: | --- |
+| 46 | FUSAIN | 0.086187 | -21° | Non |
+| 23 | CERISIER | 0.081012 | -54° | Non |
+| 1 | CITRON | 0.081010 | -21° | Non |
+| 17 | ROMARIN | 0.079074 | -21° | Non |
+| 22 | PECHER | 0.072481 | -24° | Non |
+
+**Statut : PROVISOIRE.**
+Impossible de trancher entre vrai coupable, faux jumeau et faux doigt. Ne pas envoyer INCONNU sur la seule base du carnet partiel.
+
+Indice indépendant (ne valide pas le flag) :
+  CYPRES : PERSONNE NE LE CONNAIT, COMME LE VRAI SUJET. LE CODE EST GOYAVE.
+  CYPRESCYS : PERSONNE KT RH NIKCGIT, COMME LE SGGL DOGTZ. LE CODE EST DDEDGY.
