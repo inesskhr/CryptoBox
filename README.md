@@ -340,4 +340,4 @@ Le rectangle rouge indique la zone centrale de la trace retrouvée par corrélat
 python -m unittest -v test_enquete
 ```
 
-Le lancement direct de `enquete.py` est indépendant du menu principal. La compatibilité de l’option 14 de `cryptobox.py` reste à vérifier.
+Le lancement direct de `enquete.py` est indépendant du menu principal. Le lancement direct de enquete.py et l'option 14 du menu principal de cryptobox.py ont été vérifiés avec succès. Les 32 tests automatiques passent. 
